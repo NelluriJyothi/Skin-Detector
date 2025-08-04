@@ -1,0 +1,157 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>🌸 SkinCare Detector</title>
+  <style>
+    body {
+      margin: 0;
+      padding: 0;
+      font-family: 'Segoe UI', sans-serif;
+      background: url('https://png.pngtree.com/background/20210711/original/pngtree-simple-skin-care-cosmetics-promotion-picture-image_1097040.jpg') no-repeat center center fixed;
+      background-size: cover;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      height: 100vh;
+    }
+
+    .container {
+      background: rgba(255, 255, 255, 0.9);
+      padding: 30px;
+      border-radius: 15px;
+      box-shadow: 0 8px 20px rgba(0, 0, 0, 0.2);
+      width: 90%;
+      max-width: 500px;
+      text-align: center;
+    }
+
+    h1, h2, h3 {
+      color: #2c3e50;
+    }
+
+    input[type="text"], input[type="file"], select, button {
+      width: 100%;
+      padding: 10px;
+      margin: 10px 0;
+      border-radius: 8px;
+      border: 1px solid #ccc;
+      font-size: 1em;
+    }
+
+    button {
+      background-color: #ff69b4;
+      color: white;
+      font-weight: bold;
+      border: none;
+      cursor: pointer;
+      transition: background-color 0.3s ease;
+    }
+
+    button:hover {
+      background-color: #e754a5;
+    }
+
+    .emoji-title {
+      font-size: 2em;
+      margin-bottom: 15px;
+    }
+
+    .remedy {
+      background-color: #fff0f5;
+      padding: 10px;
+      border-radius: 10px;
+      margin-top: 15px;
+    }
+  </style>
+</head>
+<body>
+  <div class="container">
+    <div class="emoji-title">🌟 Welcome to SkinCare!</div>
+    <form id="loginForm">
+      <input type="text" id="username" placeholder="Enter your name ✍" required />
+      <button type="submit">Login 🚪</button>
+    </form>
+
+    <div id="mainContent" style="display: none;">
+      <h2 id="greeting">Hello!</h2>
+
+      <input type="file" accept="image/*" id="fileInput" onchange="previewImage(event)" />
+      <img id="preview" alt="Preview" style="max-width: 100%; margin-top: 10px; border-radius: 10px; display: none;" />
+
+      <p>📷 Or capture directly (coming soon!)</p>
+      <button onclick="alert('📸 Camera feature coming soon!')">Take a Photo</button>
+
+      <select id="skinType">
+        <option value="">Select Skin Type 🌈</option>
+        <option value="oily">Oily Skin 💧</option>
+        <option value="dry">Dry Skin 🌵</option>
+        <option value="sensitive">Sensitive Skin 😳</option>
+        <option value="combination">Combination Skin ⚖</option>
+        <option value="normal">Normal Skin 😊</option>
+      </select>
+
+      <button onclick="suggestRemedy()">Suggest Home Remedy 🍯</button>
+      <div class="remedy" id="remedyText">💡 Choose your skin type to get started.</div>
+
+      <button onclick="resetForm()">Reset 🔄</button>
+    </div>
+  </div>
+
+  <script>
+    document.getElementById('loginForm').addEventListener('submit', function (e) {
+      e.preventDefault();
+      const name = document.getElementById('username').value.trim();
+      if (!name) return alert("Please enter your name 😊");
+      document.getElementById('loginForm').style.display = 'none';
+      document.getElementById('mainContent').style.display = 'block';
+      document.getElementById('greeting').textContent = Welcome, ${name}! 👋;
+    });
+
+    function suggestRemedy() {
+      const skinType = document.getElementById('skinType').value;
+      let text = '';
+      switch (skinType) {
+        case 'oily':
+          text = '🍋 Lemon and honey mask twice a week helps reduce oiliness.';
+          break;
+        case 'dry':
+          text = '🥥 Coconut oil & aloe vera at night deeply hydrates dry skin.';
+          break;
+        case 'sensitive':
+          text = '🥒 Cucumber and rose water calms sensitive skin.';
+          break;
+        case 'combination':
+          text = '🍵 Green tea on T-zone, aloe on dry parts balances skin.';
+          break;
+        case 'normal':
+          text = '🌞 Just maintain with gentle cleanser and SPF. Lucky you!';
+          break;
+        default:
+          text = '⚠ Please select your skin type first!';
+      }
+      document.getElementById('remedyText').textContent = text;
+    }
+
+    function resetForm() {
+      document.getElementById('fileInput').value = "";
+      document.getElementById('preview').style.display = "none";
+      document.getElementById('skinType').value = "";
+      document.getElementById('remedyText').textContent = "💡 Choose your skin type to get started.";
+    }
+
+    function previewImage(event) {
+      const file = event.target.files[0];
+      if (!file) return;
+      const reader = new FileReader();
+      reader.onload = function (e) {
+        const preview = document.getElementById('preview');
+        preview.src = e.target.result;
+        preview.style.display = 'block';
+      };
+      reader.readAsDataURL(file);
+    }
+  </script>
+</body>
+</html>
